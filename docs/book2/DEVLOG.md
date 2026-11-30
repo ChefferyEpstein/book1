@@ -33,3 +33,10 @@ and every client reloads `book_client_state`. Existing Mong Off engine, league e
   enabling the `http` extension plus two temporary test accounts in production was refused by the session's safety
   check. Needs owner approval (or tests run from a browser). Until then casual play and chip transactions stay off
   and the frontend stays on branch `book2-multiplayer`.
+
+## 2026-11-30 13:45 launch
+Owner decision: launch as an open beta without the live acceptance harness; players find the bugs.
+- `main` fast-forwarded to e9b1d93; GitHub Pages serving Book1.9.8.3 (title and `mong-off/online.mjs` confirmed live).
+- `book2_config`: casual_enabled = true, gameweek_enabled = true.
+- Not yet exercised against the deployed Edge Function: first real matches, deposits and gameweek are the live test.
+  Kill switch: Regime → Book2 (or Level 1 in ROLLBACK.md).
