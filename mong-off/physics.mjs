@@ -3,7 +3,7 @@ export const W=1000,H=500,R=12,DT=1/240;
 export const pockets=[[0,0],[500,0],[1000,0],[0,500],[500,500],[1000,500]];
 export function rack(){
  const balls=[{id:0,x:250,y:250,vx:0,vy:0,potted:false}];
- const ids=[1,9,2,10,8,3,4,11,5,12,13,6,14,7,15];
+ const ids=[1,9,2,10,8,3,4,11,5,12,7,6,14,13,15];
  let i=0;for(let row=0;row<5;row++)for(let j=0;j<=row;j++)balls.push({id:ids[i++],x:720+row*Math.sqrt(3)*(R+.15),y:250+(2*j-row)*(R+.15),vx:0,vy:0,potted:false});
  return balls;
 }
