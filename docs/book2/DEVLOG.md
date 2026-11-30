@@ -40,3 +40,10 @@ Owner decision: launch as an open beta without the live acceptance harness; play
 - `book2_config`: casual_enabled = true, gameweek_enabled = true.
 - Not yet exercised against the deployed Edge Function: first real matches, deposits and gameweek are the live test.
   Kill switch: Regime → Book2 (or Level 1 in ROLLBACK.md).
+
+## 2026-11-30 14:10 hotfix: challenges never sent
+Reported: challenges did nothing, no confirmation. Logs showed zero challenge requests reached the server.
+Cause: Book1 embeds Book2 in an iframe sandboxed without `allow-forms`, so every Book2 form submit (challenge,
+deposit, sign-in, Regime tie forms) was silently blocked. Local e2e opened the page directly, so it was missed.
+Fix: `allow-forms` on both Book2 iframes, and online.mjs now handles form buttons itself so it works under any sandbox.
+Test: `mong-off/tests/iframe_check.py` (old code times out, new code passes under both sandbox settings); e2e 37/37.

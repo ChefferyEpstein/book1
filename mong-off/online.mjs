@@ -22,7 +22,11 @@ export class Online{
  constructor(host,root){
   this.host=host;this.root=root;this.cfg=config();this.cred=storedCred();this.view=null;this.tab='lobby';this.match=null;this.queue=[];this.anim=null;this.pending=null;
   this.notice='';this.err='';this.history=null;this.rankings=null;this.channels=[];this.rt=false;this.timer=null;this.regimeOnly=new URLSearchParams(location.search).get('view')==='regime';
-  root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&b.tagName!=='FORM'){e.preventDefault();this.act(b.dataset.act,b.dataset);}});
+  root.addEventListener('click',e=>{
+   // Submit buttons are handled here too, so forms work even where an iframe sandbox blocks form submission.
+   const sub=e.target.closest('button');const f=sub&&!sub.dataset.act&&sub.type!=='button'&&sub.closest('form[data-act]');
+   if(f){e.preventDefault();if(f.reportValidity&&!f.reportValidity())return;this.act(f.dataset.act,Object.fromEntries(new FormData(f)));return;}
+   const b=e.target.closest('[data-act]');if(b&&b.tagName!=='FORM'){e.preventDefault();this.act(b.dataset.act,b.dataset);}});
   root.addEventListener('submit',e=>{e.preventDefault();const f=e.target;this.act(f.dataset.act,Object.fromEntries(new FormData(f)));});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&this.active)this.resync();});
  }
