@@ -11749,7 +11749,7 @@ function App() {
     onClick: () => persistCred(undefined)
   }, "Log out"));
   const wIdx = weekIdx == null ? store.weeks.length - 1 : Math.min(weekIdx, store.weeks.length - 1);
-  const tabs = [['table', 'Table'], ['book2', 'Book2 β'], ['me', 'My book'], ['progress', 'Progress'], ['bokemongs', 'Bokémongs'], ['calendar', 'Calendar'], ['brain', 'Brain Gym'], ['pinball', 'Pinball'], ['towerdefense', 'Tower Defense'], ['fantasy', 'Fantasy'], ['casino', 'Casino'], ['hogs', 'Hogs'], ['battleships', 'Battleships'], ['connect4', 'Connect 4'], ['chess', 'Chess'], ['eightman', '8 Man'], ['predict', 'Predictions'], ['master', 'Master'], ['stats', 'Dossier'], ['ko', 'Knockout']];
+  const tabs = [['table', 'Table'], ['book2', 'Book2'], ['me', 'My book'], ['progress', 'Progress'], ['bokemongs', 'Bokémongs'], ['calendar', 'Calendar'], ['brain', 'Brain Gym'], ['pinball', 'Pinball'], ['towerdefense', 'Tower Defense'], ['fantasy', 'Fantasy'], ['casino', 'Casino'], ['hogs', 'Hogs'], ['battleships', 'Battleships'], ['connect4', 'Connect 4'], ['chess', 'Chess'], ['eightman', '8 Man'], ['predict', 'Predictions'], ['master', 'Master'], ['stats', 'Dossier'], ['ko', 'Knockout']];
   if (isAdmin) tabs.push(['regime', 'Regime']);
   const live = store.weeks[store.weeks.length - 1];
   const pending = isAdmin ? live.fixtures.concat(live.playoffs).filter(g => g.status === 'disputed').length + (store.chipRequests || []).filter(r => r.status === 'pending').length : 0;
