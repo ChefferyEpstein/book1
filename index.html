@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Book1.9.8.2</title>
+<title>Book1.9.8.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -533,7 +533,7 @@ const {
 } = React;
 const STORE_KEY = 'book1.2-local';
 const CFG = window.BOOK_CONFIG || {};
-const APP_SQL_VERSION = 84; // bump this whenever a new SQL script adds or changes a server function
+const APP_SQL_VERSION = 85; // bump this whenever a new SQL script adds or changes a server function
 const CLOUD = !!(CFG.url && CFG.key);
 const ADMINS = ['Chef', 'Lorcan'];
 const DECREES = ['Abstention is not permitted.', 'The Book sees all results.', 'Ball difference is destiny.', 'The Dictator collects. The Dictator distributes.', 'Report your score. Report it honestly.', 'Twelfth place is a service to the office.', 'The mong off is not optional.', 'Disputes are settled by the regime.'];
@@ -8749,7 +8749,7 @@ function RegimePage({
   const [tScores, setTScores] = useState({});
   const [newName, setNewName] = useState('');
   const outstanding = w.players.filter(p => (w.paid[p] || 0) < po.entry);
-  const secs = [['queue', 'Approvals' + (queue.length ? ' (' + queue.length + ')' : '')], ['results', 'Enter results'], ['money', 'Treasury'], ['roll', 'Roll call'], ['week', 'Game week'], ['eightman', '8 Man'], ['cards', 'Cards'], ['chips', 'Chip requests'], ['players', 'Players'], ['data', 'Backup']];
+  const secs = [['queue', 'Approvals' + (queue.length ? ' (' + queue.length + ')' : '')], ['results', 'Enter results'], ['money', 'Treasury'], ['roll', 'Roll call'], ['week', 'Game week'], ['eightman', '8 Man'], ['cards', 'Cards'], ['chips', 'Chip requests'], ['players', 'Players'], ['book2', 'Book2'], ['data', 'Backup']];
   return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     className: "page-title"
   }, /*#__PURE__*/React.createElement("h1", null, "The regime"), /*#__PURE__*/React.createElement("span", {
@@ -9779,7 +9779,7 @@ function RegimePage({
     })
   }, p.suspended ? 'Lift suspension' : 'Suspend')))))), /*#__PURE__*/React.createElement("p", {
     className: "small muted"
-  }, "New players start on PIN 0000 and change it from My book. Chef and Lorcan started on 1917.")), sec === 'data' && /*#__PURE__*/React.createElement("div", {
+  }, "New players start on PIN 0000 and change it from My book. Chef and Lorcan started on 1917.")), sec === 'book2' && /*#__PURE__*/React.createElement("div", {className: "panel"}, /*#__PURE__*/React.createElement("h2", null, "Book2 gameweeks and online play"), /*#__PURE__*/React.createElement("p", {className: "small muted"}, "Switch online matches and chip transactions on or off, run the Book2 gameweek draw, deciders, playoffs, settlement and refunds. Results come only from authoritative online matches."), /*#__PURE__*/React.createElement("iframe", {src: "./mong-off/index.html?view=regime", title: "Book2 regime controls", sandbox: "allow-scripts allow-same-origin allow-modals", style: {display: "block", width: "100%", height: 620, border: 0, borderRadius: 12, marginTop: 12, background: "#151316"}})), sec === 'data' && /*#__PURE__*/React.createElement("div", {
     className: "panel"
   }, /*#__PURE__*/React.createElement("h2", null, "Backup"), /*#__PURE__*/React.createElement("p", {
     className: "small muted"
@@ -11449,7 +11449,7 @@ function Login({
     style: {
       fontSize: 96
     }
-  }, "BOOK", /*#__PURE__*/React.createElement("span", null, "1.9.8.2")), /*#__PURE__*/React.createElement("p", {
+  }, "BOOK", /*#__PURE__*/React.createElement("span", null, "1.9.8.3")), /*#__PURE__*/React.createElement("p", {
     className: "muted"
   }, "Twelve players. Six games. One office. Report to the table."), /*#__PURE__*/React.createElement("div", {
     className: "pinbox"
@@ -11556,7 +11556,7 @@ function App() {
   const bsPending = store && me ? (store.battleships || []).filter(g => (g.status === 'playing' && g.turn === me) || (g.status === 'setup' && g.opponent === me && !g.ready[me])).length : 0;
   const c4Pending = store && me ? (store.connect4 || []).filter(g => (g.status === 'pending' && g.opponent === me) || (g.status === 'playing' && g.turn === me)).length : 0;
   const chessPending = store && me ? (store.chess || []).filter(g => (g.status === 'pending' && g.opponent === me) || (g.status === 'playing' && ((g.white === me ? 'w' : g.black === me ? 'b' : '') === g.turn))).length : 0;
-  useEffect(() => { document.title = (hogPending + bsPending + c4Pending + chessPending > 0 ? '(' + (hogPending + bsPending + c4Pending + chessPending) + ') ' : '') + 'Book1.9.8.2'; }, [hogPending, bsPending, c4Pending, chessPending]);
+  useEffect(() => { document.title = (hogPending + bsPending + c4Pending + chessPending > 0 ? '(' + (hogPending + bsPending + c4Pending + chessPending) + ') ' : '') + 'Book1.9.8.3'; }, [hogPending, bsPending, c4Pending, chessPending]);
   const cloudEmpty = !!(store && !store.weeks);
   const persistCred = c => {
     setCred(c);
@@ -11704,7 +11704,7 @@ function App() {
     style: {
       fontSize: 96
     }
-  }, "BOOK", /*#__PURE__*/React.createElement("span", null, "1.9.8.2"));
+  }, "BOOK", /*#__PURE__*/React.createElement("span", null, "1.9.8.3"));
   if (!store) return /*#__PURE__*/React.createElement("div", {
     className: "login"
   }, mark, /*#__PURE__*/React.createElement("p", {
@@ -11762,9 +11762,9 @@ function App() {
     dispatch: dispatch
   }) : tab === 'book2' ? /*#__PURE__*/React.createElement("div", {className:"panel"},
   /*#__PURE__*/React.createElement("h2", null, "Book2 — Mong Off Simulator"),
-  /*#__PURE__*/React.createElement("p", {className:"small muted"}, "Gameplay beta: practice and local two-player matches. Online fixtures, rankings and chip savings are not enabled yet. No Book1 chips are used."),
+  /*#__PURE__*/React.createElement("p", {className:"small muted"}, "Online matches, Book2 gameweeks (50,000 chip entry), savings, history and rankings. Practice and local two-player modes are still in the mode menu."),
   /*#__PURE__*/React.createElement("a", {href:"./mong-off/index.html",target:"_blank",rel:"noopener noreferrer",className:"btn ghost sm"}, "Open full-screen table"),
-  /*#__PURE__*/React.createElement("iframe", {src:"./mong-off/index.html",title:"Mong Off Simulator beta",sandbox:"allow-scripts allow-same-origin",style:{display:"block",width:"100%",height:"min(850px,105vw)",minHeight:460,border:0,borderRadius:12,marginTop:12,background:"#151316"}})
+  /*#__PURE__*/React.createElement("iframe", {src:"./mong-off/index.html",title:"Mong Off Simulator beta",sandbox:"allow-scripts allow-same-origin allow-modals",style:{display:"block",width:"100%",height:"min(1100px,140vw)",minHeight:460,border:0,borderRadius:12,marginTop:12,background:"#151316"}})
 ) : tab === 'me' ? me ? /*#__PURE__*/React.createElement(MyPage, {
     store: store,
     me: me,
@@ -11911,7 +11911,7 @@ function App() {
     className: "rail"
   }, /*#__PURE__*/React.createElement("div", {
     className: "wordmark"
-  }, "BOOK", /*#__PURE__*/React.createElement("span", null, "1.9.8.2")), /*#__PURE__*/React.createElement("div", {
+  }, "BOOK", /*#__PURE__*/React.createElement("span", null, "1.9.8.3")), /*#__PURE__*/React.createElement("div", {
     className: "decree"
   }, decree), /*#__PURE__*/React.createElement("div", {
     className: "nav"
