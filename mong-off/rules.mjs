@@ -1,8 +1,8 @@
 import {rack, moving, strike, placeCue, step, DT} from './physics.mjs';
 export const group=id=>id===8||id===0?null:id<8?'spots':'stripes';
 export function newMatch(){return {balls:rack(),turn:0,groups:[null,null],break:true,hand:false,winner:null,called:null,shot:null,message:'Player 1 to break'};}
-export function begin(m,angle,power,pocket=null){
- if(m.winner!==null||m.shot||m.hand||!strike(m.balls,angle,power))return false;
+export function begin(m,angle,power,pocket=null,spin={x:0,y:0}){
+ if(m.winner!==null||m.shot||m.hand||!strike(m.balls,angle,power,spin))return false;
  m.shot={events:[],called:pocket,eligible:!!m.groups[m.turn]&&!m.balls.some(b=>!b.potted&&group(b.id)===m.groups[m.turn]),break:m.break};return true;
 }
 export function position(m,x,y){if(!m.hand||m.shot||!placeCue(m.balls,x,y))return false;m.hand=false;return true;}
