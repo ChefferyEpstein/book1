@@ -18,7 +18,7 @@ export function placeCue(b,x,y){
 }
 export function step(b,events=[]){
  for(const q of b){if(q.potted)continue;q.x+=q.vx*DT;q.y+=q.vy*DT;
- if(pockets.some(p=>Math.hypot(q.x-p[0],q.y-p[1])<27)){q.potted=true;q.vx=q.vy=0;events.push({type:'pot',id:q.id});continue;}
+ const pocket=pockets.findIndex(p=>Math.hypot(q.x-p[0],q.y-p[1])<27);if(pocket>=0){q.potted=true;q.vx=q.vy=0;events.push({type:'pot',id:q.id,pocket});continue;}
  for(const [axis,v,limit] of [['x','vx',W],['y','vy',H]]){if(q[axis]<R){q[axis]=R;if(q[v]<0){q[v]*=-.82;events.push({type:'rail',id:q.id});}}else if(q[axis]>limit-R){q[axis]=limit-R;if(q[v]>0){q[v]*=-.82;events.push({type:'rail',id:q.id});}}}
  const speed=Math.hypot(q.vx,q.vy),next=Math.max(0,speed-115*DT);if(next<2)q.vx=q.vy=0;else{q.vx*=next/speed;q.vy*=next/speed;}
  }
