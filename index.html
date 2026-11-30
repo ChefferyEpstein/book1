@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Book1.9.8</title>
+<title>Book1.9.8.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -11449,7 +11449,7 @@ function Login({
     style: {
       fontSize: 96
     }
-  }, "BOOK", /*#__PURE__*/React.createElement("span", null, "1.9.8")), /*#__PURE__*/React.createElement("p", {
+  }, "BOOK", /*#__PURE__*/React.createElement("span", null, "1.9.8.1")), /*#__PURE__*/React.createElement("p", {
     className: "muted"
   }, "Twelve players. Six games. One office. Report to the table."), /*#__PURE__*/React.createElement("div", {
     className: "pinbox"
@@ -11556,7 +11556,7 @@ function App() {
   const bsPending = store && me ? (store.battleships || []).filter(g => (g.status === 'playing' && g.turn === me) || (g.status === 'setup' && g.opponent === me && !g.ready[me])).length : 0;
   const c4Pending = store && me ? (store.connect4 || []).filter(g => (g.status === 'pending' && g.opponent === me) || (g.status === 'playing' && g.turn === me)).length : 0;
   const chessPending = store && me ? (store.chess || []).filter(g => (g.status === 'pending' && g.opponent === me) || (g.status === 'playing' && ((g.white === me ? 'w' : g.black === me ? 'b' : '') === g.turn))).length : 0;
-  useEffect(() => { document.title = (hogPending + bsPending + c4Pending + chessPending > 0 ? '(' + (hogPending + bsPending + c4Pending + chessPending) + ') ' : '') + 'Book1.9.8'; }, [hogPending, bsPending, c4Pending, chessPending]);
+  useEffect(() => { document.title = (hogPending + bsPending + c4Pending + chessPending > 0 ? '(' + (hogPending + bsPending + c4Pending + chessPending) + ') ' : '') + 'Book1.9.8.1'; }, [hogPending, bsPending, c4Pending, chessPending]);
   const cloudEmpty = !!(store && !store.weeks);
   const persistCred = c => {
     setCred(c);
@@ -11704,7 +11704,7 @@ function App() {
     style: {
       fontSize: 96
     }
-  }, "BOOK", /*#__PURE__*/React.createElement("span", null, "1.9.8"));
+  }, "BOOK", /*#__PURE__*/React.createElement("span", null, "1.9.8.1"));
   if (!store) return /*#__PURE__*/React.createElement("div", {
     className: "login"
   }, mark, /*#__PURE__*/React.createElement("p", {
@@ -11749,7 +11749,7 @@ function App() {
     onClick: () => persistCred(undefined)
   }, "Log out"));
   const wIdx = weekIdx == null ? store.weeks.length - 1 : Math.min(weekIdx, store.weeks.length - 1);
-  const tabs = [['table', 'Table'], ['me', 'My book'], ['progress', 'Progress'], ['bokemongs', 'Bokémongs'], ['calendar', 'Calendar'], ['brain', 'Brain Gym'], ['pinball', 'Pinball'], ['towerdefense', 'Tower Defense'], ['fantasy', 'Fantasy'], ['casino', 'Casino'], ['hogs', 'Hogs'], ['battleships', 'Battleships'], ['connect4', 'Connect 4'], ['chess', 'Chess'], ['eightman', '8 Man'], ['predict', 'Predictions'], ['master', 'Master'], ['stats', 'Dossier'], ['ko', 'Knockout']];
+  const tabs = [['table', 'Table'], ['book2', 'Book2 β'], ['me', 'My book'], ['progress', 'Progress'], ['bokemongs', 'Bokémongs'], ['calendar', 'Calendar'], ['brain', 'Brain Gym'], ['pinball', 'Pinball'], ['towerdefense', 'Tower Defense'], ['fantasy', 'Fantasy'], ['casino', 'Casino'], ['hogs', 'Hogs'], ['battleships', 'Battleships'], ['connect4', 'Connect 4'], ['chess', 'Chess'], ['eightman', '8 Man'], ['predict', 'Predictions'], ['master', 'Master'], ['stats', 'Dossier'], ['ko', 'Knockout']];
   if (isAdmin) tabs.push(['regime', 'Regime']);
   const live = store.weeks[store.weeks.length - 1];
   const pending = isAdmin ? live.fixtures.concat(live.playoffs).filter(g => g.status === 'disputed').length + (store.chipRequests || []).filter(r => r.status === 'pending').length : 0;
@@ -11760,7 +11760,12 @@ function App() {
     weekIdx: wIdx,
     setWeekIdx: setWeekIdx,
     dispatch: dispatch
-  }) : tab === 'me' ? me ? /*#__PURE__*/React.createElement(MyPage, {
+  }) : tab === 'book2' ? /*#__PURE__*/React.createElement("div", {className:"panel"},
+  /*#__PURE__*/React.createElement("h2", null, "Book2 — Mong Off Simulator"),
+  /*#__PURE__*/React.createElement("p", {className:"small muted"}, "Gameplay beta: practice and local two-player matches. Online fixtures, rankings and chip savings are not enabled yet. No Book1 chips are used."),
+  /*#__PURE__*/React.createElement("a", {href:"./mong-off/index.html",target:"_blank",rel:"noopener noreferrer",className:"btn ghost sm"}, "Open full-screen table"),
+  /*#__PURE__*/React.createElement("iframe", {src:"./mong-off/index.html",title:"Mong Off Simulator beta",sandbox:"allow-scripts allow-same-origin",style:{display:"block",width:"100%",height:"min(850px,105vw)",minHeight:460,border:0,borderRadius:12,marginTop:12,background:"#151316"}})
+) : tab === 'me' ? me ? /*#__PURE__*/React.createElement(MyPage, {
     store: store,
     me: me,
     dispatch: dispatch,
@@ -11906,7 +11911,7 @@ function App() {
     className: "rail"
   }, /*#__PURE__*/React.createElement("div", {
     className: "wordmark"
-  }, "BOOK", /*#__PURE__*/React.createElement("span", null, "1.9.8")), /*#__PURE__*/React.createElement("div", {
+  }, "BOOK", /*#__PURE__*/React.createElement("span", null, "1.9.8.1")), /*#__PURE__*/React.createElement("div", {
     className: "decree"
   }, decree), /*#__PURE__*/React.createElement("div", {
     className: "nav"
