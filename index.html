@@ -3581,8 +3581,9 @@ function weeklyChallengeProgress(store,p) {
   const pinball=(store.pinballScores||[]).filter(g=>g.player===p&&+g.week===+w.n&&Number(g.at||0)>=Number(store.pinballLeaderboardResetAt||0));
   const pinplays=pinball.length, pinbest=pinball.reduce((m,g)=>Math.max(m,+g.score||0),0);
   const predictionWins=(w.fixtures||[]).filter(g=>g.id&&store.predictionRewards&&store.predictionRewards[g.id]&&store.predictionRewards[g.id][p]===true).length;
-  const bokBattles=((store.bokemongs||{}).battles||[]).filter(g=>{const completedAt=+(g.completedAt||g.at||g.createdAt||0),completed=g.status==='done'||(!g.status&&!!g.winner);const belongsToWeek=g.week!=null?+g.week===+w.n:completedAt>=challengeStart;return (g.a===p||g.b===p)&&completed&&belongsToWeek;});
-  const bokplays=bokBattles.length,bokwins=bokBattles.filter(g=>g.winner===p).length;
+  const normPlayer=v=>String(v||'').trim().toLowerCase();
+  const bokBattles=((store.bokemongs||{}).battles||[]).filter(g=>{const completedAt=+(g.completedAt||g.at||g.createdAt||0),hasWinner=!!g.winner;const belongsToWeek=(g.week!=null&&+g.week===+w.n)||completedAt>=challengeStart;return (normPlayer(g.a)===normPlayer(p)||normPlayer(g.b)===normPlayer(p))&&hasWinner&&belongsToWeek;});
+  const bokplays=bokBattles.length,bokwins=bokBattles.filter(g=>normPlayer(g.winner)===normPlayer(p)).length;
   const td=(store.towerDefenseScores||[]).filter(g=>g.player===p&&+g.week===+w.n&&Number(g.at||0)>=challengeStart);
   const tdgames=td.length, tdwave=td.reduce((m,g)=>Math.max(m,+g.wave||0),0);
   const spins=(store.wheelSpinHistory||[]).filter(g=>g.player===p&&+g.at>=challengeStart).length;
