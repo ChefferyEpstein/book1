@@ -3581,7 +3581,7 @@ function weeklyChallengeProgress(store,p) {
   const pinball=(store.pinballScores||[]).filter(g=>g.player===p&&+g.week===+w.n&&Number(g.at||0)>=Number(store.pinballLeaderboardResetAt||0));
   const pinplays=pinball.length, pinbest=pinball.reduce((m,g)=>Math.max(m,+g.score||0),0);
   const predictionWins=(w.fixtures||[]).filter(g=>g.id&&store.predictionRewards&&store.predictionRewards[g.id]&&store.predictionRewards[g.id][p]===true).length;
-  const bokBattles=((store.bokemongs||{}).battles||[]).filter(g=>{const completedAt=+(g.completedAt||g.at||0),completed=g.status==='done'||(!g.status&&!!g.winner);return (g.a===p||g.b===p)&&completed&&completedAt>=challengeStart;});
+  const bokBattles=((store.bokemongs||{}).battles||[]).filter(g=>{const completedAt=+(g.completedAt||g.at||g.createdAt||0),completed=g.status==='done'||(!g.status&&!!g.winner);const belongsToWeek=g.week!=null?+g.week===+w.n:completedAt>=challengeStart;return (g.a===p||g.b===p)&&completed&&belongsToWeek;});
   const bokplays=bokBattles.length,bokwins=bokBattles.filter(g=>g.winner===p).length;
   const td=(store.towerDefenseScores||[]).filter(g=>g.player===p&&+g.week===+w.n&&Number(g.at||0)>=challengeStart);
   const tdgames=td.length, tdwave=td.reduce((m,g)=>Math.max(m,+g.wave||0),0);
@@ -11460,7 +11460,7 @@ function reduce(store, a) {
       const score=n=>((bm.players[n].team||[]).slice(0,3).reduce((t,id)=>t+(bokById(id)?.power||0),0))+Math.min(50,Math.floor(Math.sqrt(bokXp(s,n)/400)))*2+Math.floor(Math.random()*21);
       const sa=score(a.by),sb=score(a.opponent),win=sa===sb?(Math.random()<.5?a.by:a.opponent):(sa>sb?a.by:a.opponent);
       pa[win===a.by?'wins':'losses']=(pa[win===a.by?'wins':'losses']||0)+1;pb[win===a.opponent?'wins':'losses']=(pb[win===a.opponent?'wins':'losses']||0)+1;
-      bm.battles=bm.battles||[];bm.battles.push({id:'bb'+s.nextId++,a:a.by,b:a.opponent,scoreA:sa,scoreB:sb,winner:win,at:Date.now()});s.bokemongs=bm;log(a.by+' battled '+a.opponent+' in Bokémongs — '+win+' won');break;
+      bm.battles=bm.battles||[];bm.battles.push({id:'bb'+s.nextId++,week:s.weeks[s.weeks.length-1]?.n||1,a:a.by,b:a.opponent,scoreA:sa,scoreB:sb,winner:win,at:Date.now()});s.bokemongs=bm;log(a.by+' battled '+a.opponent+' in Bokémongs — '+win+' won');break;
     }
     case 'replace':
       return a.store;
